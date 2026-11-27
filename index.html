@@ -7,32 +7,68 @@
   <meta name="description" content="Cyber Infinity: Task Runners — мобильное приложение. Резервное сохранение прогресса через Google Drive." />
   <style>
     :root {
-      --bg: #0a0e1a;
-      --card: #131a2b;
-      --accent: #00e5ff;
-      --text: #e6edf3;
-      --muted: #8b98a9;
-      --border: #1f2a3d;
+      /* === Colors from the game === */
+      --terminal-black:      #0A0A0A;
+      --terminal-dark:       #1A1A1A;
+      --terminal-card:       #111111;
+
+      --terminal-text:       #44FF44;
+      --terminal-text-dim:   #888888;
+      --terminal-text-bright:#AAFFAA;
+
+      --terminal-cyan:       #44FFFF;
+      --terminal-purple:     #AA44FF;
+      --terminal-orange:     #FF8844;
+      --terminal-red:        #FF4444;
+      --terminal-yellow:     #FFFF44;
+
+      --log-damage:          #FF6B35;
+
+      /* semantic aliases */
+      --bg:        var(--terminal-black);
+      --card:      var(--terminal-card);
+      --border:    var(--terminal-dark);
+      --text:      var(--terminal-text-bright);
+      --muted:     var(--terminal-text-dim);
+      --accent:    var(--terminal-cyan);
+      --accent-2:  var(--terminal-purple);
+      --link:      var(--terminal-cyan);
+      --link-hover:var(--terminal-text);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "JetBrains Mono", "Fira Code", "SF Mono", Menlo, Consolas,
+                   -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       transition: opacity .15s ease;
+      -webkit-font-smoothing: antialiased;
+
+      /* subtle scanlines for terminal feel */
+      background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(68, 255, 68, 0.015) 0px,
+        rgba(68, 255, 68, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      );
     }
     body.switching { opacity: 0; }
+
+    /* ---------- header ---------- */
     header {
       border-bottom: 1px solid var(--border);
       padding: 16px 24px;
       position: sticky;
       top: 0;
-      background: rgba(10, 14, 26, 0.92);
+      background: rgba(10, 10, 10, 0.92);
       backdrop-filter: blur(8px);
       z-index: 10;
     }
@@ -45,19 +81,27 @@
     }
     .logo {
       width: 36px; height: 36px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #00e5ff, #7a5cff);
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--terminal-cyan), var(--terminal-purple));
       display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 18px; color: #0a0e1a;
+      font-weight: 700; font-size: 16px; color: var(--terminal-black);
       flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(68, 255, 255, 0.35);
+      letter-spacing: -0.02em;
     }
-    header h1 { font-size: 17px; font-weight: 600; }
+    header h1 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--terminal-text);
+      text-shadow: 0 0 6px rgba(68, 255, 68, 0.35);
+    }
     .lang-switch {
       margin-left: auto;
       display: flex;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
       overflow: hidden;
     }
     .lang-switch button {
@@ -65,18 +109,21 @@
       border: none;
       color: var(--muted);
       padding: 7px 14px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.08em;
       transition: all .15s ease;
     }
-    .lang-switch button:hover { color: var(--text); }
+    .lang-switch button:hover { color: var(--terminal-text); }
     .lang-switch button.active {
-      background: linear-gradient(135deg, #00e5ff, #7a5cff);
-      color: #0a0e1a;
+      background: var(--terminal-cyan);
+      color: var(--terminal-black);
+      box-shadow: inset 0 0 10px rgba(68, 255, 255, 0.4);
     }
+
+    /* ---------- main ---------- */
     main {
       flex: 1;
       max-width: 860px;
@@ -84,64 +131,163 @@
       margin: 0 auto;
       padding: 48px 24px 64px;
     }
+
     .hero { margin-bottom: 40px; }
     .hero h2 {
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-      background: linear-gradient(90deg, #00e5ff, #7a5cff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      color: var(--terminal-text);
+      text-shadow: 0 0 12px rgba(68, 255, 68, 0.45);
     }
-    .hero p { color: var(--muted); font-size: 17px; max-width: 640px; }
+    .hero h2::before {
+      content: "> ";
+      color: var(--terminal-cyan);
+      text-shadow: 0 0 8px rgba(68, 255, 255, 0.6);
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 640px;
+    }
+
+    /* ---------- cards ---------- */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 20px;
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      position: relative;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .card:hover {
+      border-color: rgba(68, 255, 255, 0.25);
+      box-shadow: 0 0 0 1px rgba(68, 255, 255, 0.06),
+                  0 0 20px rgba(68, 255, 255, 0.05);
     }
     .card h3 {
-      font-size: 15px;
+      font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 14px;
+      letter-spacing: 0.12em;
+      color: var(--terminal-cyan);
+      margin-bottom: 12px;
       font-weight: 600;
+      text-shadow: 0 0 6px rgba(68, 255, 255, 0.35);
     }
-    .card p, .card li { color: var(--text); font-size: 15px; }
+    .card h3::before {
+      content: "[ ";
+      color: var(--terminal-purple);
+    }
+    .card h3::after {
+      content: " ]";
+      color: var(--terminal-purple);
+    }
+    .card p, .card li {
+      color: var(--terminal-text-bright);
+      font-size: 14px;
+    }
+    .card p strong {
+      color: var(--terminal-yellow);
+      font-weight: 600;
+      text-shadow: 0 0 4px rgba(255, 255, 68, 0.3);
+    }
     .card ul { padding-left: 20px; }
     .card li { margin-bottom: 6px; }
-    .muted { color: var(--muted); font-size: 14px; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    .card li::marker { color: var(--terminal-cyan); }
+
+    .muted {
+      color: var(--terminal-orange);
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ---------- links ---------- */
+    a {
+      color: var(--link);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(68, 255, 255, 0.35);
+      transition: color .15s ease, border-color .15s ease, text-shadow .15s ease;
+    }
+    a:hover {
+      color: var(--link-hover);
+      border-bottom-color: var(--terminal-text);
+      text-shadow: 0 0 6px rgba(68, 255, 68, 0.5);
+    }
+
+    /* ---------- button ---------- */
     .btn {
       display: inline-block;
-      background: linear-gradient(135deg, #00e5ff, #7a5cff);
-      color: #0a0e1a;
-      font-weight: 600;
+      background: transparent;
+      color: var(--terminal-text);
+      font-weight: 700;
       padding: 12px 22px;
-      border-radius: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--terminal-text);
       margin-top: 8px;
-      transition: opacity .15s ease;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 13px;
+      box-shadow: 0 0 12px rgba(68, 255, 68, 0.15),
+                  inset 0 0 12px rgba(68, 255, 68, 0.05);
+      transition: all .18s ease;
+      text-shadow: 0 0 6px rgba(68, 255, 68, 0.45);
     }
-    .btn:hover { opacity: 0.9; text-decoration: none; }
+    .btn:hover {
+      background: var(--terminal-text);
+      color: var(--terminal-black);
+      text-decoration: none;
+      border-bottom-color: var(--terminal-text);
+      box-shadow: 0 0 24px rgba(68, 255, 68, 0.45);
+      text-shadow: none;
+    }
+    .btn::before { content: "$ "; opacity: 0.7; }
+    .btn:hover::before { opacity: 1; }
+
+    /* ---------- links list ---------- */
     .links { display: flex; flex-direction: column; gap: 8px; }
+
+    /* ---------- footer ---------- */
     footer {
       border-top: 1px solid var(--border);
       padding: 24px;
       text-align: center;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
     }
+    footer span[data-i18n]::before {
+      content: "// ";
+      color: var(--terminal-purple);
+      opacity: 0.7;
+    }
+
+    /* ---------- mobile ---------- */
     @media (max-width: 540px) {
-      .hero h2 { font-size: 26px; }
+      .hero h2 { font-size: 22px; }
+      .hero h2::before { display: none; }
       header h1 { display: none; }
       .logo { margin-right: auto; }
       .lang-switch { margin-left: 0; }
     }
+
+    /* ---------- selection ---------- */
+    ::selection {
+      background: var(--terminal-cyan);
+      color: var(--terminal-black);
+    }
+
+    /* ---------- scrollbar ---------- */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--terminal-black); }
+    ::-webkit-scrollbar-thumb {
+      background: var(--terminal-dark);
+      border-radius: 4px;
+      border: 1px solid var(--terminal-black);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--terminal-text-dim); }
   </style>
 </head>
 <body>
@@ -269,14 +415,11 @@
         const dict = translations[lang];
         if (!dict) return;
 
-        // document language
         document.documentElement.lang = lang;
 
-        // elements with textContent
         document.querySelectorAll("[data-i18n]").forEach(function (el) {
           const key = el.getAttribute("data-i18n");
           if (dict[key] === undefined) return;
-          // preserve the year span if present in footer
           if (key === "footer") {
             el.innerHTML = dict[key];
           } else {
@@ -284,30 +427,23 @@
           }
         });
 
-        // elements with innerHTML (need to allow <strong>)
         document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
           const key = el.getAttribute("data-i18n-html");
           if (dict[key] === undefined) return;
           el.innerHTML = dict[key];
         });
 
-        // active state on buttons
         buttons.forEach(function (b) {
           b.classList.toggle("active", b.getAttribute("data-lang") === lang);
         });
 
-        // update <title> (keep it fixed, but you could localize; keeping same is fine)
         document.title = dict.pageTitle;
-
-        // re-render year (footer replaced innerHTML)
         renderYear();
-
         localStorage.setItem(STORAGE_KEY, lang);
       }
 
       function switchLang(lang) {
         if (!translations[lang]) return;
-        // small fade for smoothness
         document.body.classList.add("switching");
         setTimeout(function () {
           applyLang(lang);
@@ -323,7 +459,6 @@
         });
       });
 
-      // init
       const initial = detectLang();
       applyLang(initial);
     })();
