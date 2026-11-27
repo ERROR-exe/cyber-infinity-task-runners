@@ -1,436 +1,537 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cyber Infinity: Task Runners</title>
-  <meta name="description" content="Cyber Infinity: Task Runners — мобильное приложение. Резервное сохранение прогресса через Google Drive." />
-  <style>
-    :root {
-      /* === Colors from the game === */
-      --terminal-black:      #0A0A0A;
-      --terminal-dark:       #1A1A1A;
-      --terminal-card:       #111111;
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber Infinity: Task Runners</title>
+    <meta name="description"
+        content="Cyber Infinity: Task Runners — мобильное приложение. Резервное сохранение прогресса через Google Drive." />
+    <style>
+        :root {
+            /* === Colors from the game === */
+            --terminal-black: #0A0A0A;
+            --terminal-dark: #1A1A1A;
+            --terminal-card: #111111;
 
-      --terminal-text:       #44FF44;
-      --terminal-text-dim:   #888888;
-      --terminal-text-bright:#AAFFAA;
+            --terminal-text: #44FF44;
+            --terminal-text-dim: #888888;
+            --terminal-text-bright: #AAFFAA;
 
-      --terminal-cyan:       #44FFFF;
-      --terminal-purple:     #AA44FF;
-      --terminal-orange:     #FF8844;
-      --terminal-red:        #FF4444;
-      --terminal-yellow:     #FFFF44;
+            --terminal-cyan: #44FFFF;
+            --terminal-purple: #AA44FF;
+            --terminal-orange: #FF8844;
+            --terminal-red: #FF4444;
+            --terminal-yellow: #FFFF44;
 
-      --log-damage:          #FF6B35;
+            --log-damage: #FF6B35;
 
-      /* semantic aliases */
-      --bg:        var(--terminal-black);
-      --card:      var(--terminal-card);
-      --border:    var(--terminal-dark);
-      --text:      var(--terminal-text-bright);
-      --muted:     var(--terminal-text-dim);
-      --accent:    var(--terminal-cyan);
-      --accent-2:  var(--terminal-purple);
-      --link:      var(--terminal-cyan);
-      --link-hover:var(--terminal-text);
-    }
+            /* semantic aliases */
+            --bg: var(--terminal-black);
+            --card: var(--terminal-card);
+            --border: var(--terminal-dark);
+            --text: var(--terminal-text-bright);
+            --muted: var(--terminal-text-dim);
+            --accent: var(--terminal-cyan);
+            --accent-2: var(--terminal-purple);
+            --link: var(--terminal-cyan);
+            --link-hover: var(--terminal-text);
+        }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    body {
-      font-family: "JetBrains Mono", "Fira Code", "SF Mono", Menlo, Consolas,
-                   -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      transition: opacity .15s ease;
-      -webkit-font-smoothing: antialiased;
+        html {
+            scroll-behavior: smooth;
+        }
 
-      background-image: repeating-linear-gradient(
-        to bottom,
-        rgba(68, 255, 68, 0.015) 0px,
-        rgba(68, 255, 68, 0.015) 1px,
-        transparent 1px,
-        transparent 3px
-      );
-    }
-    body.switching { opacity: 0; }
+        body {
+            font-family: "JetBrains Mono", "Fira Code", "SF Mono", Menlo, Consolas,
+                -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: opacity .15s ease;
+            -webkit-font-smoothing: antialiased;
 
-    /* ---------- header ---------- */
-    header {
-      border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
-      position: sticky;
-      top: 0;
-      background: rgba(10, 10, 10, 0.92);
-      backdrop-filter: blur(8px);
-      z-index: 10;
-    }
-    header .wrap {
-      max-width: 860px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .logo {
-      width: 36px; height: 36px;
-      border-radius: 6px;
-      background: linear-gradient(135deg, var(--terminal-cyan), var(--terminal-purple));
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 16px; color: var(--terminal-black);
-      flex-shrink: 0;
-      box-shadow: 0 0 10px rgba(68, 255, 255, 0.35);
-      letter-spacing: -0.02em;
-    }
-    header h1 {
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--terminal-text);
-      text-shadow: 0 0 6px rgba(68, 255, 68, 0.35);
-    }
-    .lang-switch {
-      margin-left: auto;
-      display: flex;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-    .lang-switch button {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 7px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      letter-spacing: 0.08em;
-      transition: all .15s ease;
-    }
-    .lang-switch button:hover { color: var(--terminal-text); }
-    .lang-switch button.active {
-      background: var(--terminal-cyan);
-      color: var(--terminal-black);
-      box-shadow: inset 0 0 10px rgba(68, 255, 255, 0.4);
-    }
+            background-image: repeating-linear-gradient(to bottom,
+                    rgba(68, 255, 68, 0.015) 0px,
+                    rgba(68, 255, 68, 0.015) 1px,
+                    transparent 1px,
+                    transparent 3px);
+        }
 
-    /* ---------- main ---------- */
-    main {
-      flex: 1;
-      max-width: 860px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 48px 24px 64px;
-    }
+        body.switching {
+            opacity: 0;
+        }
 
-    .hero { margin-bottom: 40px; }
-    .hero h2 {
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 14px;
-      color: var(--terminal-text);
-      text-shadow: 0 0 12px rgba(68, 255, 68, 0.45);
-    }
-    .hero h2::before {
-      content: "> ";
-      color: var(--terminal-cyan);
-      text-shadow: 0 0 8px rgba(68, 255, 255, 0.6);
-    }
-    .hero p {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 640px;
-    }
+        /* ---------- header ---------- */
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(8px);
+            z-index: 10;
+        }
 
-    /* ---------- cards ---------- */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 22px 24px;
-      margin-bottom: 16px;
-      position: relative;
-      transition: border-color .15s ease, box-shadow .15s ease;
-    }
-    .card:hover {
-      border-color: rgba(68, 255, 255, 0.25);
-      box-shadow: 0 0 0 1px rgba(68, 255, 255, 0.06),
-                  0 0 20px rgba(68, 255, 255, 0.05);
-    }
-    .card h3 {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--terminal-cyan);
-      margin-bottom: 12px;
-      font-weight: 600;
-      text-shadow: 0 0 6px rgba(68, 255, 255, 0.35);
-    }
-    .card h3::before {
-      content: "[ ";
-      color: var(--terminal-purple);
-    }
-    .card h3::after {
-      content: " ]";
-      color: var(--terminal-purple);
-    }
-    .card p, .card li {
-      color: var(--terminal-text-bright);
-      font-size: 14px;
-    }
-    .card p strong {
-      color: var(--terminal-yellow);
-      font-weight: 600;
-      text-shadow: 0 0 4px rgba(255, 255, 68, 0.3);
-    }
-    .card ul { padding-left: 20px; }
-    .card li { margin-bottom: 6px; }
-    .card li::marker { color: var(--terminal-cyan); }
+        header .wrap {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
-    .muted {
-      color: var(--terminal-orange);
-      font-size: 13px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, var(--terminal-cyan), var(--terminal-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--terminal-black);
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(68, 255, 255, 0.35);
+            letter-spacing: -0.02em;
+        }
 
-    /* ---------- description card (long content) ---------- */
-    .card.description p {
-      margin-bottom: 14px;
-    }
-    .card.description p:last-child { margin-bottom: 0; }
-    .card.description .lead {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--terminal-text);
-      text-shadow: 0 0 8px rgba(68, 255, 68, 0.35);
-      letter-spacing: 0.02em;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      border-bottom: 1px dashed var(--border);
-    }
-    .card.description .lead::before {
-      content: ">> ";
-      color: var(--terminal-cyan);
-    }
-    .card.description .section-label {
-      display: block;
-      margin-top: 20px;
-      margin-bottom: 10px;
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--terminal-purple);
-      text-shadow: 0 0 6px rgba(170, 68, 255, 0.35);
-    }
-    .card.description ul.features {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .card.description ul.features li {
-      position: relative;
-      padding-left: 22px;
-      margin-bottom: 10px;
-      line-height: 1.55;
-    }
-    .card.description ul.features li::before {
-      content: "▸";
-      position: absolute;
-      left: 4px;
-      top: 0;
-      color: var(--terminal-cyan);
-      text-shadow: 0 0 6px rgba(68, 255, 255, 0.5);
-    }
-    .card.description ul.features li strong {
-      color: var(--terminal-text);
-      text-shadow: 0 0 6px rgba(68, 255, 68, 0.3);
-    }
+        header h1 {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--terminal-text);
+            text-shadow: 0 0 6px rgba(68, 255, 68, 0.35);
+        }
 
-    /* ---------- links ---------- */
-    a {
-      color: var(--link);
-      text-decoration: none;
-      border-bottom: 1px dashed rgba(68, 255, 255, 0.35);
-      transition: color .15s ease, border-color .15s ease, text-shadow .15s ease;
-    }
-    a:hover {
-      color: var(--link-hover);
-      border-bottom-color: var(--terminal-text);
-      text-shadow: 0 0 6px rgba(68, 255, 68, 0.5);
-    }
+        .lang-switch {
+            margin-left: auto;
+            display: flex;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
 
-    /* ---------- button ---------- */
-    .btn {
-      display: inline-block;
-      background: transparent;
-      color: var(--terminal-text);
-      font-weight: 700;
-      padding: 12px 22px;
-      border-radius: 6px;
-      border: 1px solid var(--terminal-text);
-      margin-top: 8px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-size: 13px;
-      box-shadow: 0 0 12px rgba(68, 255, 68, 0.15),
-                  inset 0 0 12px rgba(68, 255, 68, 0.05);
-      transition: all .18s ease;
-      text-shadow: 0 0 6px rgba(68, 255, 68, 0.45);
-    }
-    .btn:hover {
-      background: var(--terminal-text);
-      color: var(--terminal-black);
-      text-decoration: none;
-      border-bottom-color: var(--terminal-text);
-      box-shadow: 0 0 24px rgba(68, 255, 68, 0.45);
-      text-shadow: none;
-    }
-    .btn::before { content: "$ "; opacity: 0.7; }
-    .btn:hover::before { opacity: 1; }
+        .lang-switch button {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            letter-spacing: 0.08em;
+            transition: all .15s ease;
+        }
 
-    .links { display: flex; flex-direction: column; gap: 8px; }
+        .lang-switch button:hover {
+            color: var(--terminal-text);
+        }
 
-    /* ---------- footer ---------- */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 0.04em;
-    }
-    footer span[data-i18n]::before {
-      content: "// ";
-      color: var(--terminal-purple);
-      opacity: 0.7;
-    }
+        .lang-switch button.active {
+            background: var(--terminal-cyan);
+            color: var(--terminal-black);
+            box-shadow: inset 0 0 10px rgba(68, 255, 255, 0.4);
+        }
 
-    /* ---------- mobile ---------- */
-    @media (max-width: 540px) {
-      .hero h2 { font-size: 22px; }
-      .hero h2::before { display: none; }
-      header h1 { display: none; }
-      .logo { margin-right: auto; }
-      .lang-switch { margin-left: 0; }
-      .card { padding: 18px; }
-      .card.description .lead { font-size: 15px; }
-    }
+        /* ---------- main ---------- */
+        main {
+            flex: 1;
+            max-width: 860px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 48px 24px 64px;
+        }
 
-    ::selection {
-      background: var(--terminal-cyan);
-      color: var(--terminal-black);
-    }
-    ::-webkit-scrollbar { width: 10px; }
-    ::-webkit-scrollbar-track { background: var(--terminal-black); }
-    ::-webkit-scrollbar-thumb {
-      background: var(--terminal-dark);
-      border-radius: 4px;
-      border: 1px solid var(--terminal-black);
-    }
-    ::-webkit-scrollbar-thumb:hover { background: var(--terminal-text-dim); }
-  </style>
+        .hero {
+            margin-bottom: 40px;
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 14px;
+            color: var(--terminal-text);
+            text-shadow: 0 0 12px rgba(68, 255, 68, 0.45);
+        }
+
+        .hero h2::before {
+            content: "> ";
+            color: var(--terminal-cyan);
+            text-shadow: 0 0 8px rgba(68, 255, 255, 0.6);
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 15px;
+            max-width: 640px;
+        }
+
+        /* ---------- cards ---------- */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 22px 24px;
+            margin-bottom: 16px;
+            position: relative;
+            transition: border-color .15s ease, box-shadow .15s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(68, 255, 255, 0.25);
+            box-shadow: 0 0 0 1px rgba(68, 255, 255, 0.06),
+                0 0 20px rgba(68, 255, 255, 0.05);
+        }
+
+        .card h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--terminal-cyan);
+            margin-bottom: 12px;
+            font-weight: 600;
+            text-shadow: 0 0 6px rgba(68, 255, 255, 0.35);
+        }
+
+        .card h3::before {
+            content: "[ ";
+            color: var(--terminal-purple);
+        }
+
+        .card h3::after {
+            content: " ]";
+            color: var(--terminal-purple);
+        }
+
+        .card p,
+        .card li {
+            color: var(--terminal-text-bright);
+            font-size: 14px;
+        }
+
+        .card p strong {
+            color: var(--terminal-yellow);
+            font-weight: 600;
+            text-shadow: 0 0 4px rgba(255, 255, 68, 0.3);
+        }
+
+        .card ul {
+            padding-left: 20px;
+        }
+
+        .card li {
+            margin-bottom: 6px;
+        }
+
+        .card li::marker {
+            color: var(--terminal-cyan);
+        }
+
+        .muted {
+            color: var(--terminal-orange);
+            font-size: 13px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* ---------- description card (long content) ---------- */
+        .card.description p {
+            margin-bottom: 14px;
+        }
+
+        .card.description p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card.description .lead {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--terminal-text);
+            text-shadow: 0 0 8px rgba(68, 255, 68, 0.35);
+            letter-spacing: 0.02em;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .card.description .lead::before {
+            content: ">> ";
+            color: var(--terminal-cyan);
+        }
+
+        .card.description .section-label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--terminal-purple);
+            text-shadow: 0 0 6px rgba(170, 68, 255, 0.35);
+        }
+
+        .card.description ul.features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .card.description ul.features li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 10px;
+            line-height: 1.55;
+        }
+
+        .card.description ul.features li::before {
+            content: "▸";
+            position: absolute;
+            left: 4px;
+            top: 0;
+            color: var(--terminal-cyan);
+            text-shadow: 0 0 6px rgba(68, 255, 255, 0.5);
+        }
+
+        .card.description ul.features li strong {
+            color: var(--terminal-text);
+            text-shadow: 0 0 6px rgba(68, 255, 68, 0.3);
+        }
+
+        /* ---------- links ---------- */
+        a {
+            color: var(--link);
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(68, 255, 255, 0.35);
+            transition: color .15s ease, border-color .15s ease, text-shadow .15s ease;
+        }
+
+        a:hover {
+            color: var(--link-hover);
+            border-bottom-color: var(--terminal-text);
+            text-shadow: 0 0 6px rgba(68, 255, 68, 0.5);
+        }
+
+        /* ---------- button ---------- */
+        .btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--terminal-text);
+            font-weight: 700;
+            padding: 12px 22px;
+            border-radius: 6px;
+            border: 1px solid var(--terminal-text);
+            margin-top: 8px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-size: 13px;
+            box-shadow: 0 0 12px rgba(68, 255, 68, 0.15),
+                inset 0 0 12px rgba(68, 255, 68, 0.05);
+            transition: all .18s ease;
+            text-shadow: 0 0 6px rgba(68, 255, 68, 0.45);
+        }
+
+        .btn:hover {
+            background: var(--terminal-text);
+            color: var(--terminal-black);
+            text-decoration: none;
+            border-bottom-color: var(--terminal-text);
+            box-shadow: 0 0 24px rgba(68, 255, 68, 0.45);
+            text-shadow: none;
+        }
+
+        .btn::before {
+            content: "";
+        }
+
+        .btn:hover::before {
+            content: "";
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* ---------- footer ---------- */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 0.04em;
+        }
+
+        footer span[data-i18n]::before {
+            content: "// ";
+            color: var(--terminal-purple);
+            opacity: 0.7;
+        }
+
+        /* ---------- mobile ---------- */
+        @media (max-width: 540px) {
+            .hero h2 {
+                font-size: 22px;
+            }
+
+            .hero h2::before {
+                display: none;
+            }
+
+            header h1 {
+                display: none;
+            }
+
+            .logo {
+                margin-right: auto;
+            }
+
+            .lang-switch {
+                margin-left: 0;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .card.description .lead {
+                font-size: 15px;
+            }
+        }
+
+        ::selection {
+            background: var(--terminal-cyan);
+            color: var(--terminal-black);
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--terminal-black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--terminal-dark);
+            border-radius: 4px;
+            border: 1px solid var(--terminal-black);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--terminal-text-dim);
+        }
+    </style>
 </head>
+
 <body>
-  <header>
-    <div class="wrap">
-      <div class="logo">CI</div>
-      <h1>Cyber Infinity: Task Runners</h1>
-      <div class="lang-switch" role="group" aria-label="Language / Язык">
-        <button type="button" data-lang="ru" class="active">RU</button>
-        <button type="button" data-lang="en">ENG</button>
-      </div>
-    </div>
-  </header>
+    <header>
+        <div class="wrap">
+            <div class="logo">CI</div>
+            <h1>Cyber Infinity: Task Runners</h1>
+            <div class="lang-switch" role="group" aria-label="Language / Язык">
+                <button type="button" data-lang="ru" class="active">RU</button>
+                <button type="button" data-lang="en">ENG</button>
+            </div>
+        </div>
+    </header>
 
-  <main>
-    <section class="hero">
-      <h2>Cyber Infinity: Task Runners</h2>
-<p data-i18n="hero_desc">
-        Текстовая RPG в стиле киберпанк. Стань наемником, в бесконечном цикле гринда и выживания.
-      </p>
-      <a class="btn" href="https://www.rustore.ru/catalog/app/com.joehex.cyberinfinity" target="_blank" rel="noopener"
-         data-i18n="download">
-        Скачать в RuStore
-      </a>
-    </section>
+    <main>
+        <section class="hero">
+            <h2>Cyber Infinity: Task Runners</h2>
+            <p data-i18n="hero_desc">
+                Текстовая RPG в стиле киберпанк. Стань наемником, в бесконечном цикле гринда и выживания.
+            </p>
+            <a class="btn" href="https://www.rustore.ru/catalog/app/com.joehex.cyberinfinity" target="_blank"
+                rel="noopener" data-i18n="download">
+                Скачать в RuStore
+            </a>
+        </section>
 
-    <div class="card description">
-      <h3 data-i18n="functionality_title">ОПИСАНИЕ</h3>
-      <div data-i18n-html="functionality_body">
-        <p class="lead">ДОБРО ПОЖАЛОВАТЬ В ГОРОД АКСИС</p>
-        <p>Этот город сделает вас знаменитым или выбросит в мусорку, как отработанную батарейку.</p>
-        <p>Вы "исполнитель задач", человек исполняющий любую работу в этом мире. Ваша задача, выполнять задачи, все просто. Без вопросов, без размышлений, просто смотри в лог задачи и выполняйте что должно.</p>
-        <p>Каждое завершенное дело сулит награды которые способствуют вашему развитию и повышают шансы на успех!</p>
-        <p>К вашему распоряжению огромный арсенал всевозможного оборудования, который позволит вам сохранить свое щуплое человеческое тело от ужасов этого мира.</p>
-        <p>А проходя условный сюжет игры, вам будет открываться доступ к аугментациям которые расширят возможности вашего персонажа до новых пределов.</p>
-        <span class="section-label">Особенности:</span>
-        <ul class="features">
-          <li><strong>Терминал-интерфейс:</strong> Стильный и минималистичный дизайн в лучших традициях киберпанка.</li>
-          <li><strong>Классическая RPG-прокачка:</strong> Получайте очки характеристик за уровни и распределяйте их так, как нужно именно вам.</li>
-          <li><strong>Бесконечный цикл:</strong> Потенциально бесконечная генерация предметов и постоянный рост персонажа.</li>
-          <li><strong>Глубокая кастомизация:</strong> Обширный арсенал аугментаций. Комбинируйте импланты, чтобы раскрыть истинный потенциал вашего тела.</li>
-        </ul>
-      </div>
-    </div>
+        <div class="card description">
+            <h3 data-i18n="functionality_title">ОПИСАНИЕ</h3>
+            <div data-i18n-html="functionality_body">
+                <p class="lead">ДОБРО ПОЖАЛОВАТЬ В ГОРОД АКСИС</p>
+                <p>Этот город сделает вас знаменитым или выбросит в мусорку, как отработанную батарейку.</p>
+                <p>Вы "исполнитель задач", человек исполняющий любую работу в этом мире. Ваша задача, выполнять задачи,
+                    все просто. Без вопросов, без размышлений, просто смотри в лог задачи и выполняйте что должно.</p>
+                <p>Каждое завершенное дело сулит награды которые способствуют вашему развитию и повышают шансы на успех!
+                </p>
+                <p>К вашему распоряжению огромный арсенал всевозможного оборудования, который позволит вам сохранить
+                    свое щуплое человеческое тело от ужасов этого мира.</p>
+                <p>А проходя условный сюжет игры, вам будет открываться доступ к аугментациям которые расширят
+                    возможности вашего персонажа до новых пределов.</p>
+                <span class="section-label">Особенности:</span>
+                <ul class="features">
+                    <li><strong>Терминал-интерфейс:</strong> Стильный и минималистичный дизайн в лучших традициях
+                        киберпанка.</li>
+                    <li><strong>Классическая RPG-прокачка:</strong> Получайте очки характеристик за уровни и
+                        распределяйте их так, как нужно именно вам.</li>
+                    <li><strong>Бесконечный цикл:</strong> Потенциально бесконечная генерация предметов и постоянный
+                        рост персонажа.</li>
+                    <li><strong>Глубокая кастомизация:</strong> Обширный арсенал аугментаций. Комбинируйте импланты,
+                        чтобы раскрыть истинный потенциал вашего тела.</li>
+                </ul>
+            </div>
+        </div>
 
-    <div class="card">
-      <h3 data-i18n="permissions_title">Запрос разрешений</h3>
-      <p data-i18n-html="permissions_body">
-        Приложение использует доступ к <strong>Google Drive</strong> для резервного сохранения прогресса.
-        Данные сохраняются в вашем личном аккаунте Google и не передаются третьим лицам.
-      </p>
-    </div>
+        <div class="card">
+            <h3 data-i18n="permissions_title">Запрашиваемые разрешения</h3>
+            <p data-i18n-html="permissions_body">
+                Приложение использует доступ к <strong>Google Drive</strong> для резервного сохранения прогресса.
+            </p>
+        </div>
 
-    <div class="card">
-      <h3 data-i18n="privacy_title">Политика конфиденциальности</h3>
-      <div class="links">
-        <a href="https://sites.google.com/view/cyberinfinitytaskrunner/privacy-policy/%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9" target="_blank" rel="noopener"
-           data-i18n="privacy_ru">
-          Политика конфиденциальности (RU)
-        </a>
-        <a href="https://sites.google.com/view/cyberinfinitytaskrunner/privacy-policy/english" target="_blank" rel="noopener"
-           data-i18n="privacy_en">
-          Privacy Policy (ENG)
-        </a>
-      </div>
-    </div>
+        <div class="card">
+            <h3 data-i18n="privacy_title">Политика конфиденциальности</h3>
+            <div class="links">
+                <a href="https://sites.google.com/view/cyberinfinitytaskrunner/privacy-policy/%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9"
+                    target="_blank" rel="noopener" data-i18n="privacy_ru">
+                    Политика конфиденциальности (RU)
+                </a>
+                <a href="https://sites.google.com/view/cyberinfinitytaskrunner/privacy-policy/english" target="_blank"
+                    rel="noopener" data-i18n="privacy_en">
+                    Privacy Policy (ENG)
+                </a>
+            </div>
+        </div>
 
-    <div class="card">
-      <h3 data-i18n="contact_title">Связь с разработчиком</h3>
-      <p><span data-i18n="contact_email_label">Email</span>: <a href="mailto:888.bfg@gmail.com">888.bfg@gmail.com</a></p>
-    </div>
+        <div class="card">
+            <h3 data-i18n="contact_title">Связь с разработчиком</h3>
+            <p><span data-i18n="contact_email_label">Email</span>: <a
+                    href="mailto:888.bfg@gmail.com">888.bfg@gmail.com</a></p>
+        </div>
 
-    <div class="card">
-      <h3 data-i18n="app_link_title">Ссылка на приложение</h3>
-      <a href="https://www.rustore.ru/catalog/app/com.joehex.cyberinfinity" target="_blank" rel="noopener">
-        https://www.rustore.ru/catalog/app/com.joehex.cyberinfinity
-      </a>
-    </div>
-  </main>
+    </main>
 
-  <footer>
-    <span data-i18n="footer">© <span id="year"></span> Cyber Infinity: Task Runners · Все права защищены</span>
-  </footer>
+    <footer>
+        <span data-i18n="footer">© <span id="year"></span> Cyber Infinity: Task Runners · Все права защищены</span>
+    </footer>
 
-  <script>
-    (function () {
-      const translations = {
-        ru: {
-          pageTitle: "Cyber Infinity: Task Runners",
-          hero_desc: "Текстовая RPG в стиле киберпанк. Стань наемником, в бесконечном цикле гринда и выживания.",
-          download: "Скачать в RuStore",
-          functionality_title: "ОПИСАНИЕ",
-          functionality_body: `
+    <script>
+        (function () {
+            const translations = {
+                ru: {
+                    pageTitle: "Cyber Infinity: Task Runners",
+                    hero_desc: "Текстовая RPG в стиле киберпанк. Стань наемником, в бесконечном цикле гринда и выживания.",
+                    download: "Скачать в RuStore",
+                    functionality_title: "ОПИСАНИЕ",
+                    functionality_body: `
             <p class="lead">ДОБРО ПОЖАЛОВАТЬ В ГОРОД АКСИС</p>
             <p>Этот город сделает вас знаменитым или выбросит в мусорку, как отработанную батарейку.</p>
             <p>Вы "исполнитель задач", человек исполняющий любую работу в этом мире. Ваша задача, выполнять задачи, все просто. Без вопросов, без размышлений, просто смотри в лог задачи и выполняйте что должно.</p>
@@ -445,25 +546,24 @@
               <li><strong>Глубокая кастомизация:</strong> Обширный арсенал аугментаций. Комбинируйте импланты, чтобы раскрыть истинный потенциал вашего тела.</li>
             </ul>
           `,
-          permissions_title: "Запрос разрешений",
-          permissions_body: "Приложение использует доступ к <strong>Google Drive</strong> для резервного сохранения прогресса. Данные сохраняются в вашем личном аккаунте Google и не передаются третьим лицам.",
-          privacy_title: "Политика конфиденциальности",
-          privacy_ru: "Политика конфиденциальности (RU)",
-          privacy_en: "Privacy Policy (ENG)",
-          contact_title: "Связь с разработчиком",
-          contact_email_label: "Email",
-          app_link_title: "Ссылка на приложение",
-          footer: '© <span id="year"></span> Cyber Infinity: Task Runners · Все права защищены'
-        },
-        en: {
-          pageTitle: "Cyber Infinity: Task Runners",
-          hero_desc: "A cyberpunk text RPG. Become a mercenary in an endless loop of grinding and survival.",
-          download: "Download on RuStore",
-          functionality_title: "DESCRIPTION",
-          functionality_body: `
+                    permissions_title: "Запрашиваемые разрешения",
+                    permissions_body: "Приложение использует доступ к <strong>Google Drive</strong> для резервного сохранения прогресса.",
+                    privacy_title: "Политика конфиденциальности",
+                    privacy_ru: "Политика конфиденциальности (RU)",
+                    privacy_en: "Privacy Policy (ENG)",
+                    contact_title: "Связь с разработчиком",
+                    contact_email_label: "Email",
+                    footer: '© <span id="year"></span> Cyber Infinity: Task Runners · Все права защищены'
+                },
+                en: {
+                    pageTitle: "Cyber Infinity: Task Runners",
+                    hero_desc: "A cyberpunk text RPG. Become a mercenary in an endless loop of grinding and survival.",
+                    download: "Download on RuStore",
+                    functionality_title: "DESCRIPTION",
+                    functionality_body: `
             <p class="lead">WELCOME TO AXIS CITY</p>
-            <p>This city will make you famous — or toss you in the trash like a spent battery.</p>
-            <p>You are a "task runner", someone who does any job in this world. Your job is to complete tasks. It's simple. No questions, no second thoughts — just read the task log and do what must be done.</p>
+            <p>This city will make you famous - or toss you in the trash like a spent battery.</p>
+            <p>You are a "task runner", someone who does any job in this world. Your job is to complete tasks. It's simple. No questions, no second thoughts - just read the task log and do what must be done.</p>
             <p>Every completed job brings rewards that fuel your growth and increase your chances of success!</p>
             <p>At your disposal is a vast arsenal of equipment that will help you keep your frail human body safe from the horrors of this world.</p>
             <p>And as you progress through the game's storyline, you will unlock access to augmentations that push your character's capabilities to new limits.</p>
@@ -475,84 +575,84 @@
               <li><strong>Deep customization:</strong> A vast arsenal of augmentations. Combine implants to unlock your body's true potential.</li>
             </ul>
           `,
-          permissions_title: "Permission Request",
-          permissions_body: "The app uses <strong>Google Drive</strong> access for backup saving of game progress. Data is stored in your personal Google account and is not shared with third parties.",
-          privacy_title: "Privacy Policy",
-          privacy_ru: "Политика конфиденциальности (RU)",
-          privacy_en: "Privacy Policy (ENG)",
-          contact_title: "Developer Contact",
-          contact_email_label: "Email",
-          app_link_title: "App Link",
-          footer: '© <span id="year"></span> Cyber Infinity: Task Runners · All rights reserved'
-        }
-      };
+                    permissions_title: "Requested Permissions",
+                    permissions_body: "The app uses <strong>Google Drive</strong> access for backup saving of game progress.",
+                    privacy_title: "Privacy Policy",
+                    privacy_ru: "Политика конфиденциальности (RU)",
+                    privacy_en: "Privacy Policy (ENG)",
+                    contact_title: "Developer Contact",
+                    contact_email_label: "Email",
+                    footer: '© <span id="year"></span> Cyber Infinity: Task Runners · All rights reserved'
+                }
+            };
 
-      const STORAGE_KEY = "ci_lang";
-      const buttons = document.querySelectorAll(".lang-switch button");
+            const STORAGE_KEY = "ci_lang";
+            const buttons = document.querySelectorAll(".lang-switch button");
 
-      function detectLang() {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved === "ru" || saved === "en") return saved;
-        const nav = (navigator.language || "ru").toLowerCase();
-        return nav.startsWith("ru") ? "ru" : "en";
-      }
+            function detectLang() {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved === "ru" || saved === "en") return saved;
+                const nav = (navigator.language || "ru").toLowerCase();
+                return nav.startsWith("ru") ? "ru" : "en";
+            }
 
-      function renderYear() {
-        const y = document.getElementById("year");
-        if (y) y.textContent = new Date().getFullYear();
-      }
+            function renderYear() {
+                const y = document.getElementById("year");
+                if (y) y.textContent = new Date().getFullYear();
+            }
 
-      function applyLang(lang) {
-        const dict = translations[lang];
-        if (!dict) return;
+            function applyLang(lang) {
+                const dict = translations[lang];
+                if (!dict) return;
 
-        document.documentElement.lang = lang;
+                document.documentElement.lang = lang;
 
-        document.querySelectorAll("[data-i18n]").forEach(function (el) {
-          const key = el.getAttribute("data-i18n");
-          if (dict[key] === undefined) return;
-          if (key === "footer") {
-            el.innerHTML = dict[key];
-          } else {
-            el.textContent = dict[key];
-          }
-        });
+                document.querySelectorAll("[data-i18n]").forEach(function (el) {
+                    const key = el.getAttribute("data-i18n");
+                    if (dict[key] === undefined) return;
+                    if (key === "footer") {
+                        el.innerHTML = dict[key];
+                    } else {
+                        el.textContent = dict[key];
+                    }
+                });
 
-        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
-          const key = el.getAttribute("data-i18n-html");
-          if (dict[key] === undefined) return;
-          el.innerHTML = dict[key];
-        });
+                document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+                    const key = el.getAttribute("data-i18n-html");
+                    if (dict[key] === undefined) return;
+                    el.innerHTML = dict[key];
+                });
 
-        buttons.forEach(function (b) {
-          b.classList.toggle("active", b.getAttribute("data-lang") === lang);
-        });
+                buttons.forEach(function (b) {
+                    b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+                });
 
-        document.title = dict.pageTitle;
-        renderYear();
-        localStorage.setItem(STORAGE_KEY, lang);
-      }
+                document.title = dict.pageTitle;
+                renderYear();
+                localStorage.setItem(STORAGE_KEY, lang);
+            }
 
-      function switchLang(lang) {
-        if (!translations[lang]) return;
-        document.body.classList.add("switching");
-        setTimeout(function () {
-          applyLang(lang);
-          document.body.classList.remove("switching");
-        }, 120);
-      }
+            function switchLang(lang) {
+                if (!translations[lang]) return;
+                document.body.classList.add("switching");
+                setTimeout(function () {
+                    applyLang(lang);
+                    document.body.classList.remove("switching");
+                }, 120);
+            }
 
-      buttons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const lang = btn.getAttribute("data-lang");
-          if (localStorage.getItem(STORAGE_KEY) === lang) return;
-          switchLang(lang);
-        });
-      });
+            buttons.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const lang = btn.getAttribute("data-lang");
+                    if (localStorage.getItem(STORAGE_KEY) === lang) return;
+                    switchLang(lang);
+                });
+            });
 
-      const initial = detectLang();
-      applyLang(initial);
-    })();
-  </script>
+            const initial = detectLang();
+            applyLang(initial);
+        })();
+    </script>
 </body>
+
 </html>
