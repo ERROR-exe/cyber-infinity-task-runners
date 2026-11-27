@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Политика конфиденциальности — Cyber Infinity: Task Runners</title>
+    <meta name="description" content="Политика конфиденциальности приложения Cyber Infinity: Task Runners." />
+    <style>
+        :root {
+            --terminal-black: #0A0A0A;
+            --terminal-dark: #1A1A1A;
+            --terminal-card: #111111;
+
+            --terminal-text: #44FF44;
+            --terminal-text-dim: #888888;
+            --terminal-text-bright: #AAFFAA;
+
+            --terminal-cyan: #44FFFF;
+            --terminal-purple: #AA44FF;
+            --terminal-orange: #FF8844;
+            --terminal-red: #FF4444;
+            --terminal-yellow: #FFFF44;
+
+            --log-damage: #FF6B35;
+
+            --bg: var(--terminal-black);
+            --card: var(--terminal-card);
+            --border: var(--terminal-dark);
+            --text: var(--terminal-text-bright);
+            --muted: var(--terminal-text-dim);
+            --accent: var(--terminal-cyan);
+            --accent-2: var(--terminal-purple);
+            --link: var(--terminal-cyan);
+            --link-hover: var(--terminal-text);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "JetBrains Mono", "Fira Code", "SF Mono", Menlo, Consolas,
+                -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: opacity .15s ease;
+            -webkit-font-smoothing: antialiased;
+
+            background-image: repeating-linear-gradient(to bottom,
+                    rgba(68, 255, 68, 0.015) 0px,
+                    rgba(68, 255, 68, 0.015) 1px,
+                    transparent 1px,
+                    transparent 3px);
+        }
+
+        body.switching {
+            opacity: 0;
+        }
+
+        /* ---------- header ---------- */
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(8px);
+            z-index: 10;
+        }
+
+        header .wrap {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, var(--terminal-cyan), var(--terminal-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--terminal-black);
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(68, 255, 255, 0.35);
+            letter-spacing: -0.02em;
+        }
+
+        header h1 {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--terminal-text);
+            text-shadow: 0 0 6px rgba(68, 255, 68, 0.35);
+        }
+
+        .back-top {
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--terminal-text);
+            border: 1px solid var(--terminal-text);
+            border-radius: 6px;
+            text-decoration: none;
+            border-bottom: 1px solid var(--terminal-text);
+            transition: all .18s ease;
+            text-shadow: 0 0 6px rgba(68, 255, 68, 0.45);
+            white-space: nowrap;
+        }
+
+        .back-top:hover {
+            background: var(--terminal-text);
+            color: var(--terminal-black);
+            text-decoration: none;
+            border-bottom-color: var(--terminal-text);
+            box-shadow: 0 0 24px rgba(68, 255, 68, 0.45);
+            text-shadow: none;
+        }
+
+        .back-top::before {
+            content: "< ";
+        }
+
+        .lang-switch {
+            margin-left: auto;
+            display: flex;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .lang-switch button {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            letter-spacing: 0.08em;
+            transition: all .15s ease;
+        }
+
+        .lang-switch button:hover {
+            color: var(--terminal-text);
+        }
+
+        .lang-switch button.active {
+            background: var(--terminal-cyan);
+            color: var(--terminal-black);
+            box-shadow: inset 0 0 10px rgba(68, 255, 255, 0.4);
+        }
+
+        /* ---------- main ---------- */
+        main {
+            flex: 1;
+            max-width: 860px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 48px 24px 64px;
+        }
+
+        .hero {
+            margin-bottom: 40px;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 14px;
+            color: var(--terminal-text);
+            text-shadow: 0 0 12px rgba(68, 255, 68, 0.45);
+        }
+
+        .hero h2::before {
+            content: "> ";
+            color: var(--terminal-cyan);
+            text-shadow: 0 0 8px rgba(68, 255, 255, 0.6);
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 14px;
+            max-width: 680px;
+        }
+
+        /* ---------- policy card ---------- */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 28px 28px;
+            margin-bottom: 16px;
+        }
+
+        .card p,
+        .card li {
+            color: var(--terminal-text-bright);
+            font-size: 14px;
+        }
+
+        .card p {
+            margin-bottom: 12px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card p strong {
+            color: var(--terminal-yellow);
+            font-weight: 600;
+            text-shadow: 0 0 4px rgba(255, 255, 68, 0.3);
+        }
+
+        .card h3 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--terminal-cyan);
+            margin-top: 28px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            text-shadow: 0 0 6px rgba(68, 255, 255, 0.35);
+        }
+
+        .card h3:first-child {
+            margin-top: 0;
+        }
+
+        .card h3::before {
+            content: "[ ";
+            color: var(--terminal-purple);
+        }
+
+        .card h3::after {
+            content: " ]";
+            color: var(--terminal-purple);
+        }
+
+        .card h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--terminal-orange);
+            margin-top: 18px;
+            margin-bottom: 8px;
+            letter-spacing: 0.03em;
+        }
+
+        .card h4::before {
+            content: ">> ";
+            color: var(--terminal-purple);
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 12px 0;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 8px;
+            line-height: 1.55;
+        }
+
+        .card ul li::before {
+            content: "▸";
+            position: absolute;
+            left: 4px;
+            top: 0;
+            color: var(--terminal-cyan);
+            text-shadow: 0 0 6px rgba(68, 255, 255, 0.5);
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border);
+            font-size: 14px;
+        }
+
+        .row:last-child {
+            border-bottom: none;
+        }
+
+        .row .key {
+            color: var(--terminal-cyan);
+            font-weight: 600;
+        }
+
+        .row .val {
+            color: var(--terminal-text-bright);
+        }
+
+        @media (max-width: 540px) {
+            .row {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+        }
+
+        a {
+            color: var(--link);
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(68, 255, 255, 0.35);
+            transition: color .15s ease, border-color .15s ease, text-shadow .15s ease;
+        }
+
+        a:hover {
+            color: var(--link-hover);
+            border-bottom-color: var(--terminal-text);
+            text-shadow: 0 0 6px rgba(68, 255, 68, 0.5);
+        }
+
+        /* ---------- footer ---------- */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 0.04em;
+        }
+
+        footer span::before {
+            content: "// ";
+            color: var(--terminal-purple);
+            opacity: 0.7;
+        }
+
+        @media (max-width: 540px) {
+            .hero h2 {
+                font-size: 22px;
+            }
+
+            .hero h2::before {
+                display: none;
+            }
+
+            header h1 {
+                display: none;
+            }
+
+            .logo {
+                margin-right: auto;
+            }
+
+            .back-top {
+                font-size: 11px;
+                padding: 6px 10px;
+            }
+
+            .lang-switch {
+                margin-left: 0;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+
+        ::selection {
+            background: var(--terminal-cyan);
+            color: var(--terminal-black);
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--terminal-black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--terminal-dark);
+            border-radius: 4px;
+            border: 1px solid var(--terminal-black);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--terminal-text-dim);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <a class="back-top" href="index.html" data-i18n="back">На главную</a>
+            <div class="logo">CI</div>
+            <h1>Cyber Infinity: Task Runners</h1>
+            <div class="lang-switch" role="group" aria-label="Language / Язык">
+                <button type="button" data-lang="ru" class="active">RU</button>
+                <button type="button" data-lang="en">ENG</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2 data-i18n="hero_title">Политика конфиденциальности</h2>
+            <p>Cyber Infinity: Task Runners</p>
+        </section>
+
+        <div class="card" data-i18n-html="policy_body"></div>
+    </main>
+
+    <footer>
+        <span data-i18n="footer">© <span id="year"></span> Cyber Infinity: Task Runners · Все права защищены</span>
+    </footer>
+
+    <script>
+        (function () {
+            const translations = {
+                ru: {
+                    pageTitle: "Политика конфиденциальности — Cyber Infinity: Task Runners",
+                    hero_title: "Политика конфиденциальности",
+                    back: "На главную",
+                    footer: '© <span id="year"></span> Cyber Infinity: Task Runners · Все права защищены',
+                    policy_body: `
+            <h3>1. Введение</h3>
+            <p>Добро пожаловать в приложение Cyber Infinity: Task Runners («Приложение», «мы», «наш», «нас»). Настоящая Политика конфиденциальности объясняет, какие данные мы собираем, как мы их используем и ваши права в отношении этих данных.</p>
+            <p>Используя Приложение, вы соглашаетесь со сбором и использованием информации в соответствии с настоящей Политикой.</p>
+
+            <h3>2. Какие данные мы собираем</h3>
+            <p>Мы собираем только минимальный объем данных, необходимый для обеспечения основной функциональности Приложения. Мы не продаем и не сдаем в аренду ваши данные третьим лицам.</p>
+
+            <h4>a. Данные об игровом прогрессе:</h4>
+            <ul>
+                <li>Профиль игрока — вся информация, связанная с игровым персонажем, которая генерируется непосредственно в рамках игры (Имя, Уровень, Игровые ресурсы, Текущие задания и т.д.).</li>
+                <li><strong>Хранение:</strong> эти данные хранятся локально на вашем устройстве и на вашем Google Drive.</li>
+            </ul>
+
+            <h4>b. Рекламные идентификаторы VK Ads / myTarget:</h4>
+            <p>Мы используем VK Ads (myTarget) для показа рекламных видеороликов с вознаграждением в Приложении.</p>
+            <ul>
+                <li>Этот сервис может собирать ваш рекламный идентификатор устройства (Android ID) и техническую информацию об устройстве для показа и таргетинга рекламы.</li>
+                <li>Эти данные собираются VK Ads в соответствии с их собственной политикой конфиденциальности. Мы не имеем прямого доступа к этим данным.</li>
+                <li>Вы можете отказаться от персонализированной рекламы в настройках Google вашего устройства (Настройки → Google → Реклама → Отказ от персонализации рекламы).</li>
+            </ul>
+
+            <h4>c. Рекламные идентификаторы Yandex Mobile Ads SDK:</h4>
+            <p>Мы используем Yandex Mobile Ads SDK для показа рекламных видеороликов с вознаграждением в Приложении.</p>
+            <ul>
+                <li>Yandex Mobile Ads SDK может собирать информацию об идентификаторах устройства (Device ID), например рекламный ID, при условии предоставления пользователем соответствующих разрешений.</li>
+                <li>Yandex Mobile Ads SDK может собирать данные о взаимодействии с продуктом (Product Interaction) — информацию о том, как пользователь взаимодействует с приложением (запуск, клики, действия просмотра).</li>
+                <li>Вы можете управлять настройками персонализации рекламы в аккаунте Yandex, перейдя по ссылке: <a href="https://yandex.ru/tune/adv" target="_blank" rel="noopener">https://yandex.ru/tune/adv</a></li>
+            </ul>
+
+            <h4>e. Данные, которые мы НЕ собираем:</h4>
+            <p>Любые другие данные, которые не указаны в подпунктах a, b и c данного раздела, не собираются Приложением.</p>
+
+            <h3>3. Как мы используем ваши данные</h3>
+            <div class="row">
+                <div class="key">Данные игрового прогресса</div>
+                <div class="val">Для сохранения и восстановления вашего игрового состояния. Для отображения вашей текущей статистики и прогресса.</div>
+            </div>
+            <div class="row">
+                <div class="key">Рекламные идентификаторы</div>
+                <div class="val">Для показа рекламы в Приложении.</div>
+            </div>
+
+            <h3>4. Сторонние сервисы</h3>
+            <p>Мы используем следующие сторонние SDK (Software Development Kit) в Приложении:</p>
+            <div class="row">
+                <div class="key">VK Ads (myTarget)</div>
+                <div class="val">Показ рекламных видеороликов с вознаграждением · Политика конфиденциальности VK Ads</div>
+            </div>
+            <div class="row">
+                <div class="key">Yandex Mobile Ads SDK</div>
+                <div class="val">Показ рекламных видеороликов с вознаграждением · Политика конфиденциальности Yandex</div>
+            </div>
+
+            <h3>5. Хранение и безопасность данных</h3>
+
+            <h4>a. Локальное хранение:</h4>
+            <ul>
+                <li>Данные о вашем игровом прогрессе и состоянии здоровья хранятся локально на вашем устройстве.</li>
+                <li>Мы не храним никакие личные данные на наших серверах.</li>
+            </ul>
+
+            <h4>b. Облачная синхронизация:</h4>
+            <ul>
+                <li>Для облачного сохранения используется сервис Google Drive.</li>
+            </ul>
+
+            <h4>c. Меры безопасности:</h4>
+            <ul>
+                <li>Мы не передаем никакую личную информацию (Personally Identifiable Information) через интернет.</li>
+            </ul>
+
+            <h3>6. Ваши права и выбор</h3>
+            <p>Вы имеете полный контроль над своими данными:</p>
+
+            <div class="row">
+                <div class="key">Удалить игровые данные — локально</div>
+                <div class="val">Очистите данные Приложения в настройках устройства → Приложения → Название приложения → Хранилище → Очистить данные.</div>
+            </div>
+            <div class="row">
+                <div class="key">Удалить игровые данные — Google Drive</div>
+                <div class="val">Откройте веб-версию Google Drive → Иконка шестеренки (правая верхняя часть интерфейса) → Настройки → Управление приложениями → найдите название Приложения в списке → Действия → Удалить данные приложения.</div>
+            </div>
+            <div class="row">
+                <div class="key">Сбросить рекламный идентификатор</div>
+                <div class="val">Перейдите в Настройки устройства → Google → Реклама → Сбросить рекламный идентификатор.</div>
+            </div>
+            <div class="row">
+                <div class="key">Отказаться от персонализированной рекламы</div>
+                <div class="val">Перейдите в Настройки устройства → Google → Реклама → Отказ от персонализации рекламы.</div>
+            </div>
+
+            <h3>7. Сроки хранения данных</h3>
+            <div class="row">
+                <div class="key">Данные игрового прогресса</div>
+                <div class="val">Хранятся локально на вашем устройстве бессрочно, до момента их ручного удаления (например, при очистке данных приложения или его удалении).</div>
+            </div>
+            <div class="row">
+                <div class="key">Данные облачной синхронизации</div>
+                <div class="val">Хранятся в вашем Google Drive до ручного удаления в интерфейсе Google Drive.</div>
+            </div>
+
+            <h3>8. Конфиденциальность детей</h3>
+            <p>Приложение не предназначено для детей младше 12 лет.</p>
+
+            <h3>9. Изменения в настоящей Политике</h3>
+            <p>Мы можем обновлять настоящую Политику конфиденциальности.</p>
+            <p><strong>Последнее обновление:</strong> 28 ноября 2026 г.</p>
+
+            <h3>10. Обратная связь</h3>
+            <p>Если у вас есть какие-либо вопросы или сомнения относительно настоящей Политики конфиденциальности, пожалуйста, свяжитесь с нами по адресу:</p>
+            <p>Электронная почта: <a href="mailto:888.bfg@gmail.com">888.bfg@gmail.com</a></p>
+            <p>Мы ответим на ваш запрос в течение 30 дней.</p>
+          `
+                },
+                en: {
+                    pageTitle: "Privacy Policy — Cyber Infinity: Task Runners",
+                    hero_title: "Privacy Policy",
+                    back: "Back to Home",
+                    footer: '© <span id="year"></span> Cyber Infinity: Task Runners · All rights reserved',
+                    policy_body: `
+            <h3>1. Introduction</h3>
+            <p>Welcome to the Cyber Infinity: Task Runners application (the "Application", "we", "our", "us"). This Privacy Policy explains what data we collect, how we use it, and your rights regarding that data.</p>
+            <p>By using the Application, you agree to the collection and use of information in accordance with this Policy.</p>
+
+            <h3>2. What Data We Collect</h3>
+            <p>We collect only the minimum amount of data necessary to ensure the core functionality of the Application. We do not sell or rent your data to third parties.</p>
+
+            <h4>a. Game progress data:</h4>
+            <ul>
+                <li>Player profile — all information related to the game character that is generated directly within the game (Name, Level, Game resources, Current quests, etc.).</li>
+                <li><strong>Storage:</strong> this data is stored locally on your device and on your Google Drive.</li>
+            </ul>
+
+            <h4>b. VK Ads / myTarget advertising identifiers:</h4>
+            <p>We use VK Ads (myTarget) to show rewarded video ads in the Application.</p>
+            <ul>
+                <li>This service may collect your device's advertising identifier (Android ID) and technical device information for ad display and targeting.</li>
+                <li>This data is collected by VK Ads in accordance with their own privacy policy. We do not have direct access to this data.</li>
+                <li>You can opt out of personalized advertising in your device's Google settings (Settings → Google → Ads → Opt out of Ads Personalization).</li>
+            </ul>
+
+            <h4>c. Yandex Mobile Ads SDK advertising identifiers:</h4>
+            <p>We use the Yandex Mobile Ads SDK to show rewarded video ads in the Application.</p>
+            <ul>
+                <li>The Yandex Mobile Ads SDK may collect information about device identifiers (Device ID), such as the advertising ID, provided the user has granted the appropriate permissions.</li>
+                <li>The Yandex Mobile Ads SDK may collect Product Interaction data — information about how the user interacts with the application (launches, clicks, view actions).</li>
+                <li>You can manage ad personalization settings in your Yandex account by following this link: <a href="https://yandex.ru/tune/adv" target="_blank" rel="noopener">https://yandex.ru/tune/adv</a></li>
+            </ul>
+
+            <h4>e. Data we do NOT collect:</h4>
+            <p>Any other data not specified in subsections a, b, and c of this section is not collected by the Application.</p>
+
+            <h3>3. How We Use Your Data</h3>
+            <div class="row">
+                <div class="key">Game progress data</div>
+                <div class="val">To save and restore your game state. To display your current statistics and progress.</div>
+            </div>
+            <div class="row">
+                <div class="key">Advertising identifiers</div>
+                <div class="val">To display ads in the Application.</div>
+            </div>
+
+            <h3>4. Third-Party Services</h3>
+            <p>We use the following third-party SDKs (Software Development Kits) in the Application:</p>
+            <div class="row">
+                <div class="key">VK Ads (myTarget)</div>
+                <div class="val">Displaying rewarded video ads · VK Ads Privacy Policy</div>
+            </div>
+            <div class="row">
+                <div class="key">Yandex Mobile Ads SDK</div>
+                <div class="val">Displaying rewarded video ads · Yandex Privacy Policy</div>
+            </div>
+
+            <h3>5. Data Storage and Security</h3>
+
+            <h4>a. Local storage:</h4>
+            <ul>
+                <li>Your game progress and health data are stored locally on your device.</li>
+                <li>We do not store any personal data on our servers.</li>
+            </ul>
+
+            <h4>b. Cloud synchronization:</h4>
+            <ul>
+                <li>The Google Drive service is used for cloud saving.</li>
+            </ul>
+
+            <h4>c. Security measures:</h4>
+            <ul>
+                <li>We do not transmit any personally identifiable information (PII) over the internet.</li>
+            </ul>
+
+            <h3>6. Your Rights and Choices</h3>
+            <p>You have full control over your data:</p>
+
+            <div class="row">
+                <div class="key">Delete game data — locally</div>
+                <div class="val">Clear the Application data in your device settings → Apps → Application name → Storage → Clear data.</div>
+            </div>
+            <div class="row">
+                <div class="key">Delete game data — Google Drive</div>
+                <div class="val">Open the Google Drive web version → Gear icon (top right of the interface) → Settings → Manage apps → find the Application name in the list → Actions → Delete app data.</div>
+            </div>
+            <div class="row">
+                <div class="key">Reset advertising identifier</div>
+                <div class="val">Go to device Settings → Google → Ads → Reset advertising ID.</div>
+            </div>
+            <div class="row">
+                <div class="key">Opt out of personalized advertising</div>
+                <div class="val">Go to device Settings → Google → Ads → Opt out of Ads Personalization.</div>
+            </div>
+
+            <h3>7. Data Retention</h3>
+            <div class="row">
+                <div class="key">Game progress data</div>
+                <div class="val">Stored locally on your device indefinitely, until manually deleted (for example, when clearing the app data or uninstalling it).</div>
+            </div>
+            <div class="row">
+                <div class="key">Cloud synchronization data</div>
+                <div class="val">Stored in your Google Drive until manually deleted in the Google Drive interface.</div>
+            </div>
+
+            <h3>8. Children's Privacy</h3>
+            <p>The Application is not intended for children under 12 years of age.</p>
+
+            <h3>9. Changes to This Policy</h3>
+            <p>We may update this Privacy Policy.</p>
+            <p><strong>Last updated:</strong> November 28, 2026.</p>
+
+            <h3>10. Contact Us</h3>
+            <p>If you have any questions or concerns regarding this Privacy Policy, please contact us at:</p>
+            <p>Email: <a href="mailto:888.bfg@gmail.com">888.bfg@gmail.com</a></p>
+            <p>We will respond to your request within 30 days.</p>
+          `
+                }
+            };
+
+            const STORAGE_KEY = "ci_lang";
+            const buttons = document.querySelectorAll(".lang-switch button");
+
+            function detectLang() {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved === "ru" || saved === "en") return saved;
+                const nav = (navigator.language || "ru").toLowerCase();
+                return nav.startsWith("ru") ? "ru" : "en";
+            }
+
+            function renderYear() {
+                const y = document.getElementById("year");
+                if (y) y.textContent = new Date().getFullYear();
+            }
+
+            function applyLang(lang) {
+                const dict = translations[lang];
+                if (!dict) return;
+
+                document.documentElement.lang = lang;
+
+                document.querySelectorAll("[data-i18n]").forEach(function (el) {
+                    const key = el.getAttribute("data-i18n");
+                    if (dict[key] === undefined) return;
+                    if (key === "footer") {
+                        el.innerHTML = dict[key];
+                    } else {
+                        el.textContent = dict[key];
+                    }
+                });
+
+                document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+                    const key = el.getAttribute("data-i18n-html");
+                    if (dict[key] === undefined) return;
+                    el.innerHTML = dict[key];
+                });
+
+                buttons.forEach(function (b) {
+                    b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+                });
+
+                document.title = dict.pageTitle;
+                renderYear();
+                localStorage.setItem(STORAGE_KEY, lang);
+            }
+
+            function switchLang(lang) {
+                if (!translations[lang]) return;
+                document.body.classList.add("switching");
+                setTimeout(function () {
+                    applyLang(lang);
+                    document.body.classList.remove("switching");
+                }, 120);
+            }
+
+            buttons.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const lang = btn.getAttribute("data-lang");
+                    if (localStorage.getItem(STORAGE_KEY) === lang) return;
+                    switchLang(lang);
+                });
+            });
+
+            applyLang(detectLang());
+        })();
+    </script>
+</body>
+
+</html>
