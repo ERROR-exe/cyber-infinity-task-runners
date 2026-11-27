@@ -1,1 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Infinity: Task Runners</title>
+  <meta name="description" content="Cyber Infinity: Task Runners — мобильное приложение. Резервное сохранение прогресса через Google Drive." />
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --card: #131a2b;
+      --accent: #00e5ff;
+      --text: #e6edf3;
+      --muted: #8b98a9;
+      --border: #1f2a3d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: opacity .15s ease;
+    }
+    body.switching { opacity: 0; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      background: rgba(10, 14, 26, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+    header .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #00e5ff, #7a5cff);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 18px; color: #0a0e1a;
+      flex-shrink: 0;
+    }
+    header h1 { font-size: 17px; font-weight: 600; }
+    .lang-switch {
+      margin-left: auto;
+      display: flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .lang-switch button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: 0.03em;
+      transition: all .15s ease;
+    }
+    .lang-switch button:hover { color: var(--text); }
+    .lang-switch button.active {
+      background: linear-gradient(135deg, #00e5ff, #7a5cff);
+      color: #0a0e1a;
+    }
+    main {
+      flex: 1;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+    .hero { margin-bottom: 40px; }
+    .hero h2 {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #00e5ff, #7a5cff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 17px; max-width: 640px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .card h3 {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .card p, .card li { color: var(--text); font-size: 15px; }
+    .card ul { padding-left: 20px; }
+    .card li { margin-bottom: 6px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #00e5ff, #7a5cff);
+      color: #0a0e1a;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 8px;
+      margin-top: 8px;
+      transition: opacity .15s ease;
+    }
+    .btn:hover { opacity: 0.9; text-decoration: none; }
+    .links { display: flex; flex-direction: column; gap: 8px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 540px) {
+      .hero h2 { font-size: 26px; }
+      header h1 { display: none; }
+      .logo { margin-right: auto; }
+      .lang-switch { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="logo">CI</div>
+      <h1>Cyber Infinity: Task Runners</h1>
+      <div class="lang-switch" role="group" aria-label="Language / Язык">
+        <button type="button" data-lang="ru" class="active">RU</button>
+        <button type="button" data-lang="en">ENG</button>
+      </div>
+    </div>
+  </header>
 
+  <main>
+    <section class="hero">
+      <h2>Cyber Infinity: Task Runners</h2>
+      <p data-i18n="hero_desc">
+        Мобильное приложение в жанре киберпанк-раннера.
+        Приложение использует доступ к Google Drive для резервного сохранения игрового прогресса.
+      </p>
+      <a class="btn" href="https://www.rustore.ru/catalog/app/com.joehex.cyberinfinity" target="_blank" rel="noopener"
+         data-i18n="download">
+        Скачать в RuStore
+      </a>
+    </section>
+
+    <div class="card">
+      <h3 data-i18n="functionality_title">Функционал</h3>
+      <p class="muted" data-i18n="functionality_body">ФУНКЦИОНАЛ ПЛЕЙСХОЛДЕР</p>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="permissions_title">Запрос разрешений</h3>
+      <p data-i18n-html="permissions_body">
+        Приложение использует доступ к <strong>Google Drive</strong> для резервного сохранения прогресса.
+        Данные сохраняются в вашем личном аккаунте Google и не передаются третьим лицам.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="privacy_title">Политика конфиденциальности</h3>
+      <div class="links">
+        <a href="https://sites.google.com/view/cyberinfinitytaskrunner/privacy-policy/%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9" target="_blank" rel="noopener"
+           data-i18n="privacy_ru">
+          Политика конфиденциальности (RU)
+        </a>
+        <a href="https://sites.google.com/view/cyberinfinitytaskrunner/privacy-policy/english" target="_blank" rel="noopener"
+           data-i18n="privacy_en">
+          Privacy Policy (ENG)
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="contact_title">Связь с разработчиком</h3>
+      <p><span data-i18n="contact_email_label">Email</span>: <a href="mailto:888.bfg@gmail.com">888.bfg@gmail.com</a></p>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="app_link_title">Ссылка на приложение</h3>
+      <a href="https://www.rustore.ru/catalog/app/com.joehex.cyberinfinity" target="_blank" rel="noopener">
+        https://www.rustore.ru/catalog/app/com.joehex.cyberinfinity
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <span data-i18n="footer">© <span id="year"></span> Cyber Infinity: Task Runners · Все права защищены</span>
+  </footer>
+
+  <script>
+    (function () {
+      const translations = {
+        ru: {
+          pageTitle: "Cyber Infinity: Task Runners",
+          hero_desc: "Мобильное приложение в жанре киберпанк-раннера. Приложение использует доступ к Google Drive для резервного сохранения игрового прогресса.",
+          download: "Скачать в RuStore",
+          functionality_title: "Функционал",
+          functionality_body: "ФУНКЦИОНАЛ ПЛЕЙСХОЛДЕР",
+          permissions_title: "Запрос разрешений",
+          permissions_body: "Приложение использует доступ к <strong>Google Drive</strong> для резервного сохранения прогресса. Данные сохраняются в вашем личном аккаунте Google и не передаются третьим лицам.",
+          privacy_title: "Политика конфиденциальности",
+          privacy_ru: "Политика конфиденциальности (RU)",
+          privacy_en: "Privacy Policy (ENG)",
+          contact_title: "Связь с разработчиком",
+          contact_email_label: "Email",
+          app_link_title: "Ссылка на приложение",
+          footer: '© <span id="year"></span> Cyber Infinity: Task Runners · Все права защищены'
+        },
+        en: {
+          pageTitle: "Cyber Infinity: Task Runners",
+          hero_desc: "A cyberpunk runner mobile game. The app uses Google Drive access for backup saving of game progress.",
+          download: "Download on RuStore",
+          functionality_title: "Functionality",
+          functionality_body: "PLACEHOLDER FUNCTIONALITY",
+          permissions_title: "Permission Request",
+          permissions_body: "The app uses <strong>Google Drive</strong> access for backup saving of game progress. Data is stored in your personal Google account and is not shared with third parties.",
+          privacy_title: "Privacy Policy",
+          privacy_ru: "Политика конфиденциальности (RU)",
+          privacy_en: "Privacy Policy (ENG)",
+          contact_title: "Developer Contact",
+          contact_email_label: "Email",
+          app_link_title: "App Link",
+          footer: '© <span id="year"></span> Cyber Infinity: Task Runners · All rights reserved'
+        }
+      };
+
+      const STORAGE_KEY = "ci_lang";
+      const buttons = document.querySelectorAll(".lang-switch button");
+
+      function detectLang() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === "ru" || saved === "en") return saved;
+        const nav = (navigator.language || "ru").toLowerCase();
+        return nav.startsWith("ru") ? "ru" : "en";
+      }
+
+      function renderYear() {
+        const y = document.getElementById("year");
+        if (y) y.textContent = new Date().getFullYear();
+      }
+
+      function applyLang(lang) {
+        const dict = translations[lang];
+        if (!dict) return;
+
+        // document language
+        document.documentElement.lang = lang;
+
+        // elements with textContent
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] === undefined) return;
+          // preserve the year span if present in footer
+          if (key === "footer") {
+            el.innerHTML = dict[key];
+          } else {
+            el.textContent = dict[key];
+          }
+        });
+
+        // elements with innerHTML (need to allow <strong>)
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n-html");
+          if (dict[key] === undefined) return;
+          el.innerHTML = dict[key];
+        });
+
+        // active state on buttons
+        buttons.forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+        });
+
+        // update <title> (keep it fixed, but you could localize; keeping same is fine)
+        document.title = dict.pageTitle;
+
+        // re-render year (footer replaced innerHTML)
+        renderYear();
+
+        localStorage.setItem(STORAGE_KEY, lang);
+      }
+
+      function switchLang(lang) {
+        if (!translations[lang]) return;
+        // small fade for smoothness
+        document.body.classList.add("switching");
+        setTimeout(function () {
+          applyLang(lang);
+          document.body.classList.remove("switching");
+        }, 120);
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const lang = btn.getAttribute("data-lang");
+          if (localStorage.getItem(STORAGE_KEY) === lang) return;
+          switchLang(lang);
+        });
+      });
+
+      // init
+      const initial = detectLang();
+      applyLang(initial);
+    })();
+  </script>
+</body>
+</html>
