@@ -51,7 +51,6 @@
       transition: opacity .15s ease;
       -webkit-font-smoothing: antialiased;
 
-      /* subtle scanlines for terminal feel */
       background-image: repeating-linear-gradient(
         to bottom,
         rgba(68, 255, 68, 0.015) 0px,
@@ -204,6 +203,59 @@
       text-transform: uppercase;
     }
 
+    /* ---------- description card (long content) ---------- */
+    .card.description p {
+      margin-bottom: 14px;
+    }
+    .card.description p:last-child { margin-bottom: 0; }
+    .card.description .lead {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--terminal-text);
+      text-shadow: 0 0 8px rgba(68, 255, 68, 0.35);
+      letter-spacing: 0.02em;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .card.description .lead::before {
+      content: ">> ";
+      color: var(--terminal-cyan);
+    }
+    .card.description .section-label {
+      display: block;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terminal-purple);
+      text-shadow: 0 0 6px rgba(170, 68, 255, 0.35);
+    }
+    .card.description ul.features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .card.description ul.features li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 10px;
+      line-height: 1.55;
+    }
+    .card.description ul.features li::before {
+      content: "▸";
+      position: absolute;
+      left: 4px;
+      top: 0;
+      color: var(--terminal-cyan);
+      text-shadow: 0 0 6px rgba(68, 255, 255, 0.5);
+    }
+    .card.description ul.features li strong {
+      color: var(--terminal-text);
+      text-shadow: 0 0 6px rgba(68, 255, 68, 0.3);
+    }
+
     /* ---------- links ---------- */
     a {
       color: var(--link);
@@ -246,7 +298,6 @@
     .btn::before { content: "$ "; opacity: 0.7; }
     .btn:hover::before { opacity: 1; }
 
-    /* ---------- links list ---------- */
     .links { display: flex; flex-direction: column; gap: 8px; }
 
     /* ---------- footer ---------- */
@@ -271,15 +322,14 @@
       header h1 { display: none; }
       .logo { margin-right: auto; }
       .lang-switch { margin-left: 0; }
+      .card { padding: 18px; }
+      .card.description .lead { font-size: 15px; }
     }
 
-    /* ---------- selection ---------- */
     ::selection {
       background: var(--terminal-cyan);
       color: var(--terminal-black);
     }
-
-    /* ---------- scrollbar ---------- */
     ::-webkit-scrollbar { width: 10px; }
     ::-webkit-scrollbar-track { background: var(--terminal-black); }
     ::-webkit-scrollbar-thumb {
@@ -306,8 +356,7 @@
     <section class="hero">
       <h2>Cyber Infinity: Task Runners</h2>
       <p data-i18n="hero_desc">
-        Мобильное приложение в жанре киберпанк-раннера.
-        Приложение использует доступ к Google Drive для резервного сохранения игрового прогресса.
+        PG в стиле киберпанк. Стань наемником, в бесконечном цикле гринда и выживания.
       </p>
       <a class="btn" href="https://www.rustore.ru/catalog/app/com.joehex.cyberinfinity" target="_blank" rel="noopener"
          data-i18n="download">
@@ -315,9 +364,23 @@
       </a>
     </section>
 
-    <div class="card">
-      <h3 data-i18n="functionality_title">Функционал</h3>
-      <p class="muted" data-i18n="functionality_body">ФУНКЦИОНАЛ ПЛЕЙСХОЛДЕР</p>
+    <div class="card description">
+      <h3 data-i18n="functionality_title">ОПИСАНИЕ</h3>
+      <div data-i18n-html="functionality_body">
+        <p class="lead">ДОБРО ПОЖАЛОВАТЬ В ГОРОД АКСИС</p>
+        <p>Этот город сделает вас знаменитым или выбросит в мусорку, как отработанную батарейку.</p>
+        <p>Вы "исполнитель задач", человек исполняющий любую работу в этом мире. Ваша задача, выполнять задачи, все просто. Без вопросов, без размышлений, просто смотри в лог задачи и выполняйте что должно.</p>
+        <p>Каждое завершенное дело сулит награды которые способствуют вашему развитию и повышают шансы на успех!</p>
+        <p>К вашему распоряжению огромный арсенал всевозможного оборудования, который позволит вам сохранить свое щуплое человеческое тело от ужасов этого мира.</p>
+        <p>А проходя условный сюжет игры, вам будет открываться доступ к аугментациям которые расширят возможности вашего персонажа до новых пределов.</p>
+        <span class="section-label">Особенности:</span>
+        <ul class="features">
+          <li><strong>Терминал-интерфейс:</strong> Стильный и минималистичный дизайн в лучших традициях киберпанка.</li>
+          <li><strong>Классическая RPG-прокачка:</strong> Получайте очки характеристик за уровни и распределяйте их так, как нужно именно вам.</li>
+          <li><strong>Бесконечный цикл:</strong> Потенциально бесконечная генерация предметов и постоянный рост персонажа.</li>
+          <li><strong>Глубокая кастомизация:</strong> Обширный арсенал аугментаций. Комбинируйте импланты, чтобы раскрыть истинный потенциал вашего тела.</li>
+        </ul>
+      </div>
     </div>
 
     <div class="card">
@@ -366,8 +429,22 @@
           pageTitle: "Cyber Infinity: Task Runners",
           hero_desc: "Мобильное приложение в жанре киберпанк-раннера. Приложение использует доступ к Google Drive для резервного сохранения игрового прогресса.",
           download: "Скачать в RuStore",
-          functionality_title: "Функционал",
-          functionality_body: "ФУНКЦИОНАЛ ПЛЕЙСХОЛДЕР",
+          functionality_title: "ОПИСАНИЕ",
+          functionality_body: `
+            <p class="lead">ДОБРО ПОЖАЛОВАТЬ В ГОРОД АКСИС</p>
+            <p>Этот город сделает вас знаменитым или выбросит в мусорку, как отработанную батарейку.</p>
+            <p>Вы "исполнитель задач", человек исполняющий любую работу в этом мире. Ваша задача, выполнять задачи, все просто. Без вопросов, без размышлений, просто смотри в лог задачи и выполняйте что должно.</p>
+            <p>Каждое завершенное дело сулит награды которые способствуют вашему развитию и повышают шансы на успех!</p>
+            <p>К вашему распоряжению огромный арсенал всевозможного оборудования, который позволит вам сохранить свое щуплое человеческое тело от ужасов этого мира.</p>
+            <p>А проходя условный сюжет игры, вам будет открываться доступ к аугментациям которые расширят возможности вашего персонажа до новых пределов.</p>
+            <span class="section-label">Особенности:</span>
+            <ul class="features">
+              <li><strong>Терминал-интерфейс:</strong> Стильный и минималистичный дизайн в лучших традициях киберпанка.</li>
+              <li><strong>Классическая RPG-прокачка:</strong> Получайте очки характеристик за уровни и распределяйте их так, как нужно именно вам.</li>
+              <li><strong>Бесконечный цикл:</strong> Потенциально бесконечная генерация предметов и постоянный рост персонажа.</li>
+              <li><strong>Глубокая кастомизация:</strong> Обширный арсенал аугментаций. Комбинируйте импланты, чтобы раскрыть истинный потенциал вашего тела.</li>
+            </ul>
+          `,
           permissions_title: "Запрос разрешений",
           permissions_body: "Приложение использует доступ к <strong>Google Drive</strong> для резервного сохранения прогресса. Данные сохраняются в вашем личном аккаунте Google и не передаются третьим лицам.",
           privacy_title: "Политика конфиденциальности",
@@ -382,8 +459,22 @@
           pageTitle: "Cyber Infinity: Task Runners",
           hero_desc: "A cyberpunk runner mobile game. The app uses Google Drive access for backup saving of game progress.",
           download: "Download on RuStore",
-          functionality_title: "Functionality",
-          functionality_body: "PLACEHOLDER FUNCTIONALITY",
+          functionality_title: "DESCRIPTION",
+          functionality_body: `
+            <p class="lead">WELCOME TO AXIS CITY</p>
+            <p>This city will make you famous — or toss you in the trash like a spent battery.</p>
+            <p>You are a "task runner", someone who does any job in this world. Your job is to complete tasks. It's simple. No questions, no second thoughts — just read the task log and do what must be done.</p>
+            <p>Every completed job brings rewards that fuel your growth and increase your chances of success!</p>
+            <p>At your disposal is a vast arsenal of equipment that will help you keep your frail human body safe from the horrors of this world.</p>
+            <p>And as you progress through the game's storyline, you will unlock access to augmentations that push your character's capabilities to new limits.</p>
+            <span class="section-label">Features:</span>
+            <ul class="features">
+              <li><strong>Terminal interface:</strong> Sleek and minimalist design in the best cyberpunk traditions.</li>
+              <li><strong>Classic RPG progression:</strong> Earn stat points on level-up and distribute them exactly the way you want.</li>
+              <li><strong>Endless loop:</strong> Potentially infinite item generation and constant character growth.</li>
+              <li><strong>Deep customization:</strong> A vast arsenal of augmentations. Combine implants to unlock your body's true potential.</li>
+            </ul>
+          `,
           permissions_title: "Permission Request",
           permissions_body: "The app uses <strong>Google Drive</strong> access for backup saving of game progress. Data is stored in your personal Google account and is not shared with third parties.",
           privacy_title: "Privacy Policy",
