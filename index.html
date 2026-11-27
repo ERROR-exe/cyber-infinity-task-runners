@@ -353,14 +353,6 @@
             text-shadow: none;
         }
 
-        .btn::before {
-            content: "";
-        }
-
-        .btn:hover::before {
-            content: "";
-        }
-
         .links {
             display: flex;
             flex-direction: column;
@@ -500,13 +492,8 @@
         <div class="card">
             <h3 data-i18n="privacy_title">Политика конфиденциальности</h3>
             <div class="links">
-                <a href="https://sites.google.com/view/cyberinfinitytaskrunner/privacy-policy/%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9"
-                    target="_blank" rel="noopener" data-i18n="privacy_ru">
-                    Политика конфиденциальности (RU)
-                </a>
-                <a href="https://sites.google.com/view/cyberinfinitytaskrunner/privacy-policy/english" target="_blank"
-                    rel="noopener" data-i18n="privacy_en">
-                    Privacy Policy (ENG)
+                <a href="privacy.html" data-i18n="privacy_link">
+                    Политика конфиденциальности
                 </a>
             </div>
         </div>
@@ -549,8 +536,7 @@
                     permissions_title: "Запрашиваемые разрешения",
                     permissions_body: "Приложение использует доступ к <strong>Google Drive</strong> для резервного сохранения прогресса.",
                     privacy_title: "Политика конфиденциальности",
-                    privacy_ru: "Политика конфиденциальности (RU)",
-                    privacy_en: "Privacy Policy (ENG)",
+                    privacy_link: "Политика конфиденциальности",
                     contact_title: "Связь с разработчиком",
                     contact_email_label: "Email",
                     footer: '© <span id="year"></span> Cyber Infinity: Task Runners · Все права защищены'
@@ -578,8 +564,7 @@
                     permissions_title: "Requested Permissions",
                     permissions_body: "The app uses <strong>Google Drive</strong> access for backup saving of game progress.",
                     privacy_title: "Privacy Policy",
-                    privacy_ru: "Политика конфиденциальности (RU)",
-                    privacy_en: "Privacy Policy (ENG)",
+                    privacy_link: "Privacy Policy",
                     contact_title: "Developer Contact",
                     contact_email_label: "Email",
                     footer: '© <span id="year"></span> Cyber Infinity: Task Runners · All rights reserved'
