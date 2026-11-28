@@ -359,6 +359,26 @@
             gap: 8px;
         }
 
+        /* ---------- info list (Дополнительная информация) ---------- */
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-list .info-item {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 8px;
+            align-items: baseline;
+            font-size: 14px;
+            color: var(--terminal-text-bright);
+        }
+
+        .info-list .info-item .label {
+            olor: var(--terminal-text);
+        }
+
         /* ---------- footer ---------- */
         footer {
             border-top: 1px solid var(--border);
@@ -403,6 +423,11 @@
 
             .card.description .lead {
                 font-size: 15px;
+            }
+
+            .info-list .info-item {
+                grid-template-columns: 1fr;
+                gap: 2px;
             }
         }
 
@@ -490,18 +515,17 @@
         </div>
 
         <div class="card">
-            <h3 data-i18n="privacy_title">Политика конфиденциальности</h3>
-            <div class="links">
-                <a href="privacy.html" data-i18n="privacy_link">
-                    Политика конфиденциальности
-                </a>
+            <h3 data-i18n="info_title">Дополнительная информация</h3>
+            <div class="info-list">
+                <div class="info-item">
+                    <span class="label" data-i18n="info_contact_label">Связь с разработчиком:</span>
+                    <span><a href="mailto:888.bfg@gmail.com">888.bfg@gmail.com</a></span>
+                </div>
+                <div class="info-item">
+                    <span class="label" data-i18n="info_docs_label">Документы:</span>
+                    <span><a href="privacy.html" data-i18n="info_privacy_link">Политика конфиденциальности</a></span>
+                </div>
             </div>
-        </div>
-
-        <div class="card">
-            <h3 data-i18n="contact_title">Связь с разработчиком</h3>
-            <p><span data-i18n="contact_email_label">Email</span>: <a
-                    href="mailto:888.bfg@gmail.com">888.bfg@gmail.com</a></p>
         </div>
 
     </main>
@@ -535,10 +559,10 @@
           `,
                     permissions_title: "Запрашиваемые разрешения",
                     permissions_body: "Приложение использует доступ к <strong>Google Drive</strong> для резервного сохранения прогресса.",
-                    privacy_title: "Политика конфиденциальности",
-                    privacy_link: "Политика конфиденциальности",
-                    contact_title: "Связь с разработчиком",
-                    contact_email_label: "Email",
+                    info_title: "Дополнительная информация",
+                    info_contact_label: "Связь с разработчиком:",
+                    info_docs_label: "Документы:",
+                    info_privacy_link: "Политика конфиденциальности",
                     footer: '© <span id="year"></span> Cyber Infinity: Task Runners · Все права защищены'
                 },
                 en: {
@@ -563,10 +587,10 @@
           `,
                     permissions_title: "Requested Permissions",
                     permissions_body: "The app uses <strong>Google Drive</strong> access for backup saving of game progress.",
-                    privacy_title: "Privacy Policy",
-                    privacy_link: "Privacy Policy",
-                    contact_title: "Developer Contact",
-                    contact_email_label: "Email",
+                    info_title: "Additional Information",
+                    info_contact_label: "Developer contact:",
+                    info_docs_label: "Documents:",
+                    info_privacy_link: "Privacy Policy",
                     footer: '© <span id="year"></span> Cyber Infinity: Task Runners · All rights reserved'
                 }
             };
